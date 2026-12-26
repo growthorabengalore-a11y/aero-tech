@@ -12,7 +12,7 @@ export type Shape = 'rect' | 'rounded' | 'diamond' | 'hexagon' | 'slant' | 'circ
 export interface NavChild {
   label: string;
   to: string;
-  description: string;
+  description?: string;
   points?: string[];
 }
 

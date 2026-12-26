@@ -17,11 +17,8 @@ const galleryImages: {
   { category: 'Industries', caption: 'Defence applications', alt: 'Armoured vehicle and air defence equipment', width: 1280, height: 720 },
   { category: 'Industries', caption: 'Space and satellite applications', alt: 'Satellite orbiting above Earth', width: 1280, height: 720 },
   { category: 'Industries', caption: 'Aerospace applications', alt: 'Military aircraft in flight at sunset', width: 1280, height: 720 },
-<<<<<<< HEAD
-=======
   { category: 'Components', caption: 'Precision component inspection', alt: 'Coordinate measuring machine inspecting a machined component', width: 1600, height: 900 },
   { category: 'Facility', caption: 'Coordinate measurement inspection', alt: 'Quality inspector measuring a component in an inspection room', width: 918, height: 626 },
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 ];
 
 export const GALLERY: GalleryItem[] = galleryImages.map((item, index) => ({

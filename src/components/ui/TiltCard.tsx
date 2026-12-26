@@ -7,20 +7,10 @@ interface Props {
   className?: string;
   /** max tilt in degrees */
   max?: number;
-<<<<<<< HEAD
-  tabIndex?: number;
-  onClick?: () => void;
-  'aria-haspopup'?: 'dialog';
-}
-
-/** Card with 3D tilt on hover (fine pointers only). Animates transform only. */
-export function TiltCard({ children, className = '', max = 6, tabIndex, onClick, 'aria-haspopup': ariaHasPopup }: Props) {
-=======
 }
 
 /** Card with 3D tilt on hover (fine pointers only). Animates transform only. */
 export function TiltCard({ children, className = '', max = 6 }: Props) {
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -37,26 +27,7 @@ export function TiltCard({ children, className = '', max = 6 }: Props) {
   };
 
   return (
-<<<<<<< HEAD
-    <div
-      ref={ref}
-      className={`card ${className}`.trim()}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if (onClick && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          onClick();
-        }
-      }}
-      role={onClick ? 'button' : undefined}
-      aria-haspopup={ariaHasPopup}
-      tabIndex={tabIndex}
-    >
-=======
     <div ref={ref} className={`card ${className}`.trim()} onPointerMove={onMove} onPointerLeave={onLeave}>
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       {children}
     </div>
   );

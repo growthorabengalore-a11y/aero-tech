@@ -1,15 +1,9 @@
-<<<<<<< HEAD
-import { Seo } from '@/components/ui/Seo';
-import { PageHero } from '@/components/ui/PageHero';
-import { PAGE_SEO } from '@/data/seo';
-=======
 import { LuImages } from 'react-icons/lu';
 import { Seo } from '@/components/ui/Seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { PAGE_SEO } from '@/data/seo';
 import { GalleryGrid } from '@/components/gallery/GalleryGrid';
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 import { CtaBanner } from '@/components/sections/HomeSections';
 /* ADDED: client content */
 import { IndustryCards } from '@/components/sections/IndustryCards';
@@ -27,12 +21,6 @@ export default function GalleryCustomers() {
       <Seo {...PAGE_SEO.gallery} crumbs={crumbs} />
       <PageHero
         title="Industries"
-<<<<<<< HEAD
-        intro="Precision components, assemblies and tooling for aerospace, defence, space and other demanding industries."
-        crumbs={crumbs}
-      />
-
-=======
         intro="Components and tooling from our shop floor, and the organisations that trust us."
         crumbs={crumbs}
       />
@@ -49,7 +37,6 @@ export default function GalleryCustomers() {
         <GalleryGrid />
       </Section>
 
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       {/* ADDED: client content */}
       <IndustryCards items={industries.items} intro={industries.intro} />
       <ApproachBlock title={industries.approach.title} items={industries.approach.items} />

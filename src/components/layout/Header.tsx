@@ -5,24 +5,13 @@ import { LuChevronDown, LuMenu, LuX, LuSend } from 'react-icons/lu';
 import { NAV } from '@/data/nav';
 import { LOGO } from '@/data/images';
 import { useEnquiry } from '@/app/EnquiryContext';
-<<<<<<< HEAD
-import type { NavChild } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { MobileDrawer } from './MobileDrawer';
-import { NavDetailsModal } from './NavDetailsModal';
-=======
-import { Button } from '@/components/ui/Button';
-import { MobileDrawer } from './MobileDrawer';
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-<<<<<<< HEAD
-  const [selectedChild, setSelectedChild] = useState<NavChild | null>(null);
-=======
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
   const { openEnquiry } = useEnquiry();
   const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
@@ -41,10 +30,6 @@ export function Header() {
 
   useEffect(() => {
     const onDoc = (e: MouseEvent): void => {
-<<<<<<< HEAD
-      if (e.target instanceof Element && e.target.closest('.modal')) return;
-=======
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
     };
     const onKey = (e: KeyboardEvent): void => {
@@ -107,15 +92,8 @@ export function Header() {
                         transition={{ duration: 0.18 }}
                       >
                         {item.children?.map((c) => (
-<<<<<<< HEAD
-                          <li key={c.label}>
-                            <button type="button" aria-haspopup="dialog" onClick={() => setSelectedChild(c)}>
-                              {c.label}
-                            </button>
-=======
                           <li key={c.to}>
                             <Link to={c.to}>{c.label}</Link>
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
                           </li>
                         ))}
                       </motion.ul>
@@ -145,10 +123,6 @@ export function Header() {
           </button>
         </div>
       </div>
-<<<<<<< HEAD
-      <NavDetailsModal item={selectedChild} onClose={() => setSelectedChild(null)} />
-=======
->>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       <MobileDrawer open={drawer} onClose={() => setDrawer(false)} onQuote={() => { setDrawer(false); openEnquiry(); }} />
     </header>
   );
