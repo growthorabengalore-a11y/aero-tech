@@ -1,0 +1,189 @@
+import {
+  LuAward,
+  LuCalendarCheck,
+  LuUsers,
+  LuWarehouse,
+  LuCog,
+  LuHandshake,
+  LuHeartHandshake,
+  LuTarget,
+  LuShieldCheck,
+  LuScale,
+  LuUserCheck,
+  LuUsersRound,
+  LuClock,
+  LuZap,
+  LuScanSearch,
+} from 'react-icons/lu';
+import {
+  GiGearHammer,
+  GiCctvCamera,
+  GiToolbox,
+} from 'react-icons/gi';
+import { MdPrecisionManufacturing } from 'react-icons/md';
+import { PiFactoryBold } from 'react-icons/pi';
+import type { Capability, CoreValue, Stat } from '@/types';
+import { img } from './images';
+
+export const COMPANY = {
+  name: 'Aero Platina Technologies Private Limited',
+  short: 'Aero Platina Technologies Private Limited',
+  tagline: 'Precision Engineering for Aerospace & Defence',
+  established: 2018,
+  certification: 'AS9100D',
+  intro:
+    'Aero Platina Technologies Private Limited is an AS9100D-certified MSME established in 2018 at the Hi-Tech Defence & Aerospace Park in Devanahalli, Bengaluru. We manufacture precision-machined components and assemblies for aerospace, defence, space and other industrial applications.',
+  intro2:
+    'Our work spans batch and mass production, CNC machining including 5-axis milling, mechanical assemblies, sub-systems and sub-assemblies. We also manufacture tooling, jigs and fixtures to customer requirements, with CNC programming and inspection capabilities supporting delivery.',
+  mission:
+    'To develop and produce high-quality, reliable and innovative manufacturing processes and systems, supporting the needs of the aerospace, defence and space sectors, and ensuring safety and reliability, innovative technology and sustainability through precision engineering.',
+  vision:
+    'To strive for synergy between technology, quality, systems and our people, delivering products and services that meet quality and performance expectations, while maintaining the highest standards of ethical practice and social responsibility.',
+  qualityPolicy: {
+    lead: 'We, at Aero Platina Technologies Private Limited, are committed to enhancing customer satisfaction by meeting customer and applicable legal requirements. This shall be achieved by:',
+    points: [
+      'Manufacturing of safe and reliable precision engineering components',
+      'Continual improvement of quality management system processes',
+      'Effective application of the quality management system',
+      'Employee participation, involvement and empowerment',
+      'Cost leadership',
+    ],
+  },
+  certificate: {
+    standard: 'AS9100:2016',
+    issuer: 'Novo Star Management Systems Solutions India Pvt Ltd (ANAB accredited)',
+    scope:
+      'Manufacture and supply of precision machined components and assemblies for aerospace, defence and other industrial applications.',
+  },
+  infrastructure: {
+    hangar: '13,450 sq ft industrial-standard hangar',
+    extra: '5,000+ sq ft of additional floor area ready for immediate use',
+    expansion:
+      '',
+    power: 'All machines are backed up with UPS for continuous power supply.',
+    storage: 'Well-organised material storage with high traceability standards.',
+  },
+  training: {
+    text: "Aero Platina Technologies Private Limited is committed to the continuous development of its workforce. Training emphasises CNC machinery, programming, operation and maintenance, and gives quality inspectors instruction in inspection methods, including the use of CMM. All machine operators hold at least an ITI qualification and have a minimum of two years of practical experience.",
+    handsOn: 80,
+    theory: 20,
+    team:
+      "The company's professional execution team consists of 40+ highly experienced, motivated people whose skills are upgraded through planned training in planning, communication, engineering fundamentals, advanced manufacturing engineering and quality.",
+  },
+  cnc: {
+    text: 'CNC programming and toolpath verification support accurate and repeatable machining.',
+    features: [
+      '3D milling and high-speed machining',
+      '5-axis simultaneous milling',
+      'CNC turning simulation',
+      'Toolpath verification',
+    ],
+  },
+  outsourced: {
+    text: 'Aero Platina Technologies Private Limited works with qualified, reliable local suppliers in and around Bengaluru for special processes.',
+    heatTreatment: ['Case hardening', 'Precipitation hardening'],
+    special: [
+      'Anodizing',
+      'Passivation',
+      'Chromate conversion coating',
+      'Electroless nickel plating',
+      'Alodine',
+      'Cadmium plating',
+      'Welding and more',
+    ],
+  },
+} as const;
+
+export const STATS: Stat[] = [
+  { label: 'Established', value: 2018, plain: true, icon: LuCalendarCheck },
+  { label: 'Certified quality system', text: 'AS9100D', icon: LuAward },
+  { label: 'Experienced professionals', value: 40, suffix: '+', icon: LuUsers },
+  { label: 'Sq ft facility', value: 13450, suffix: '+', icon: LuWarehouse },
+  { label: 'CNC machines', value: 10, icon: MdPrecisionManufacturing },
+  { label: 'Direct customers', value: 15, icon: LuHandshake },
+];
+
+export const CAPABILITIES: Capability[] = [
+  {
+    id: 'precision-machining',
+    title: 'Precision Machining',
+    summary: 'Batch and mass production of high-precision components.',
+    bullets: [
+      '5-axis, 4-axis and 3-axis VMCs plus CNC turning',
+      'Aerospace aluminium, steel and exotic materials',
+      'CMM-backed inspection and full traceability',
+    ],
+    icon: MdPrecisionManufacturing,
+    image: img('components/component-50', 'Precision machined aerospace aluminium bracket'),
+    to: '/capabilities#precision-machining',
+  },
+  {
+    id: 'jigs-fixtures',
+    title: 'Jigs and Fixtures',
+    summary:
+      'Manufacture of machining fixtures, contour and drill templates, modular jigs for aerospace sub-assembly and main assembly jigs to customer requirements.',
+    bullets: ['Machining fixtures', 'Sheet-metal tools and templates', 'Main assembly jigs for modules'],
+    icon: GiToolbox,
+    image: img('tooling/tooling-77', 'Machining fixture plate with clamps'),
+    to: '/capabilities#jigs-fixtures',
+  },
+  {
+    id: 'inspection',
+    title: 'Inspection and Quality',
+    summary:
+      'Carl Zeiss 3D CMM, optical measuring machine, surface roughness tester and a full calibrated gauge room.',
+    bullets: ['CAD-based CMM measurement', 'Surface roughness testing', 'In-process and final inspection'],
+    icon: GiCctvCamera,
+    image: img('quality/quality-zeiss-cmm', 'Carl Zeiss Contura G2 coordinate measuring machine'),
+    to: '/infrastructure#inspection',
+  },
+];
+
+export const CORE_VALUES: CoreValue[] = [
+  {
+    title: 'Customer Satisfaction',
+    text: 'We prioritise customer satisfaction and believe in building strong, long-lasting relationships with our clients.',
+    icon: LuHeartHandshake,
+  },
+  {
+    title: 'Execution Excellence',
+    text: 'We implement innovative solutions to surpass expectations, both within the organisation and with external partners.',
+    icon: LuTarget,
+  },
+  {
+    title: 'Quality',
+    text: 'A steadfast commitment to ensuring the safety and quality of our products, production processes and workforce.',
+    icon: LuShieldCheck,
+  },
+  {
+    title: 'Ethical Conduct',
+    text: 'We conduct all activities with integrity and transparency. Our organisation is built on trust and a commitment to ethical behaviour in all interactions.',
+    icon: LuScale,
+  },
+  {
+    title: 'Accountability',
+    text: 'A pledge to take ownership of our actions and shortcomings, and to act and respond in a constructive manner.',
+    icon: LuUserCheck,
+  },
+  {
+    title: 'Teamwork',
+    text: 'We emphasise collaboration, mutual support and collective effort to achieve shared goals and drive success.',
+    icon: LuUsersRound,
+  },
+];
+
+export const WHY_CHOOSE = [
+  { title: 'AS9100D quality system', text: 'Certified processes built for aerospace repeatability and traceability.', icon: LuAward },
+  { title: 'On-time delivery', text: 'A reputation for dependable schedules in aerospace and defence programmes.', icon: LuClock },
+  { title: 'Full traceability', text: 'Well-organised material storage with high traceability standards.', icon: LuScanSearch },
+  { title: 'UPS-backed continuity', text: 'Every machine is on UPS backup, so power events do not interrupt cutting.', icon: LuZap },
+
+  { title: 'Single-window supply', text: 'Machining, tooling, programming, inspection and special processes coordinated by one team.', icon: LuCog },
+] as const;
+
+export const TRUST_POINTS = [
+  { label: 'AS9100D Certified', icon: LuAward },
+  { label: 'Established 2018', icon: LuCalendarCheck },
+  { label: 'Hi-Tech Defence & Aerospace Park', icon: PiFactoryBold },
+  { label: 'Trusted by HAL, ISRO, Tata Sikorsky', icon: GiGearHammer },
+] as const;
