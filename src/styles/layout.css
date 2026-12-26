@@ -215,15 +215,19 @@
   left: auto;
   right: 0;
 }
-.dropdown a {
+.dropdown a,
+.dropdown__item {
   display: block;
+  width: 100%;
   padding: 10px 14px;
   border-radius: 8px;
   color: var(--ink);
   font-family: var(--font-head);
   font-weight: 700;
+  text-align: left;
 }
-.dropdown a:hover {
+.dropdown a:hover,
+.dropdown__item:hover {
   background: var(--brand-50);
   color: var(--brand-700);
 }
@@ -282,12 +286,15 @@
 .drawer__sub > ul {
   overflow: hidden;
 }
-.drawer__sub a {
+.drawer__sub a,
+.drawer__sub button {
   display: block;
+  width: 100%;
   padding: 10px 0 10px 16px;
   font-family: var(--font-head);
   color: var(--brand-700);
   font-size: 1.1rem;
+  text-align: left;
 }
 .drawer__foot {
   display: grid;
@@ -411,6 +418,9 @@
 }
 .footer__bar p {
   margin: 0;
+}
+.footer__credit {
+  overflow-wrap: anywhere;
 }
 .footer__bar ul {
   display: flex;

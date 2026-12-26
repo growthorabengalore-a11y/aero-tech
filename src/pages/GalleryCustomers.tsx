@@ -1,9 +1,6 @@
-import { LuImages } from 'react-icons/lu';
 import { Seo } from '@/components/ui/Seo';
 import { PageHero } from '@/components/ui/PageHero';
-import { Section, SectionHeading } from '@/components/ui/Section';
 import { PAGE_SEO } from '@/data/seo';
-import { GalleryGrid } from '@/components/gallery/GalleryGrid';
 import { CtaBanner } from '@/components/sections/HomeSections';
 /* ADDED: client content */
 import { IndustryCards } from '@/components/sections/IndustryCards';
@@ -24,18 +21,6 @@ export default function GalleryCustomers() {
         intro="Components and tooling from our shop floor, and the organisations that trust us."
         crumbs={crumbs}
       />
-
-      <Section id="gallery" labelledBy="gallery-title">
-        <SectionHeading
-          id="gallery-title"
-          eyebrow="Gallery"
-          icon={LuImages}
-          title="Manufacturing Across Industries"
-          intro="Explore manufacturing and inspection imagery alongside aerospace, defence and space applications. Select an image to enlarge it."
-          align="center"
-        />
-        <GalleryGrid />
-      </Section>
 
       {/* ADDED: client content */}
       <IndustryCards items={industries.items} intro={industries.intro} />

@@ -3,6 +3,28 @@ import type { ReactNode } from 'react';
 import Lenis from 'lenis';
 import { useReducedMotion } from './useReducedMotion';
 
+let scrollLockCount = 0;
+let lockedScrollPosition = 0;
+
+export function lockPageScroll(): () => void {
+  if (scrollLockCount === 0) {
+    lockedScrollPosition = window.scrollY;
+    document.documentElement.classList.add('lenis-stopped');
+  }
+  scrollLockCount += 1;
+  let released = false;
+
+  return () => {
+    if (released) return;
+    released = true;
+    scrollLockCount -= 1;
+    if (scrollLockCount === 0) {
+      document.documentElement.classList.remove('lenis-stopped');
+      window.scrollTo({ top: lockedScrollPosition, behavior: 'auto' });
+    }
+  };
+}
+
 interface LenisApi {
   scrollTo: (target: string | number | HTMLElement, opts?: { offset?: number }) => void;
 }

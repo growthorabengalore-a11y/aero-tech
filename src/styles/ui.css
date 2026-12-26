@@ -415,6 +415,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   background: #fff;
   max-height: 100dvh;
   box-shadow: var(--shadow-lg);
@@ -504,6 +505,12 @@
   margin-top: var(--s-4);
 }
 @media (max-width: 639px) {
+  .modal--center {
+    padding: 12px;
+  }
+  .modal--center .modal__panel {
+    max-height: calc(100dvh - 24px);
+  }
   .modal__actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

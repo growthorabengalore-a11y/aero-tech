@@ -6,7 +6,6 @@ import {
   AboutPreview,
   CapabilityCards,
   CtaBanner,
-  CustomerMarquee,
   FaqSection,
   MachineTeaser,
   StatsBand,
@@ -25,7 +24,6 @@ export default function Home() {
       <CapabilityCards />
       <StatsBand />
       <MachineTeaser />
-      <CustomerMarquee />
       <WhyChoose />
       {/* ADDED: client content */}
       <IndustryCards items={industries.items} compact />

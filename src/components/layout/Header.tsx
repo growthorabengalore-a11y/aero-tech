@@ -7,11 +7,14 @@ import { LOGO } from '@/data/images';
 import { useEnquiry } from '@/app/EnquiryContext';
 import { Button } from '@/components/ui/Button';
 import { MobileDrawer } from './MobileDrawer';
+import { NavDetailsModal } from './NavDetailsModal';
+import type { NavChild } from '@/types';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [selectedNav, setSelectedNav] = useState<NavChild | null>(null);
   const { openEnquiry } = useEnquiry();
   const location = useLocation();
   const navRef = useRef<HTMLElement>(null);
@@ -93,7 +96,16 @@ export function Header() {
                       >
                         {item.children?.map((c) => (
                           <li key={c.to}>
-                            <Link to={c.to}>{c.label}</Link>
+                            <button
+                              type="button"
+                              className="dropdown__item"
+                              onClick={() => {
+                                setOpenMenu(null);
+                                setSelectedNav(c);
+                              }}
+                            >
+                              {c.label}
+                            </button>
                           </li>
                         ))}
                       </motion.ul>
@@ -123,7 +135,13 @@ export function Header() {
           </button>
         </div>
       </div>
-      <MobileDrawer open={drawer} onClose={() => setDrawer(false)} onQuote={() => { setDrawer(false); openEnquiry(); }} />
+      <MobileDrawer
+        open={drawer}
+        onClose={() => setDrawer(false)}
+        onQuote={() => { setDrawer(false); openEnquiry(); }}
+        onSubitem={setSelectedNav}
+      />
+      <NavDetailsModal item={selectedNav} onClose={() => setSelectedNav(null)} />
     </header>
   );
 }

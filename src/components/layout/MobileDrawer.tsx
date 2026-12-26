@@ -5,21 +5,23 @@ import { LuChevronDown, LuPhone, LuMail, LuSend } from 'react-icons/lu';
 import { NAV } from '@/data/nav';
 import { CONTACT } from '@/data/contact';
 import { Button } from '@/components/ui/Button';
+import type { NavChild } from '@/types';
+import { lockPageScroll } from '@/hooks/useLenis';
 
 interface Props {
   open: boolean;
   onClose: () => void;
   onQuote: () => void;
+  onSubitem: (item: NavChild) => void;
 }
 
 /** Full-screen animated drawer with accordion dropdowns. */
-export function MobileDrawer({ open, onClose, onQuote }: Props) {
+export function MobileDrawer({ open, onClose, onQuote, onSubitem }: Props) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   useEffect(() => {
-    const html = document.documentElement;
-    if (open) html.classList.add('lenis-stopped');
-    return () => html.classList.remove('lenis-stopped');
+    if (!open) return undefined;
+    return lockPageScroll();
   }, [open]);
 
   useEffect(() => {
@@ -78,9 +80,9 @@ export function MobileDrawer({ open, onClose, onQuote }: Props) {
                         <ul>
                           {item.children?.map((c) => (
                             <li key={c.to}>
-                              <Link to={c.to} onClick={onClose}>
+                              <button type="button" onClick={() => onSubitem(c)}>
                                 {c.label}
-                              </Link>
+                              </button>
                             </li>
                           ))}
                         </ul>

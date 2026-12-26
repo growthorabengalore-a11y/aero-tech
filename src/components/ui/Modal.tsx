@@ -3,6 +3,7 @@ import type { ReactNode, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuX } from 'react-icons/lu';
+import { lockPageScroll } from '@/hooks/useLenis';
 
 interface Props {
   open: boolean;
@@ -21,20 +22,29 @@ const FOCUSABLE =
 export function Modal({ open, onClose, title, children, variant = 'center', hideTitle = false }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const previous = useRef<Element | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return undefined;
     previous.current = document.activeElement;
-    const html = document.documentElement;
-    html.classList.add('lenis-stopped');
+    const releaseScrollLock = lockPageScroll();
+    const onDocumentKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onCloseRef.current();
+      }
+    };
+    document.addEventListener('keydown', onDocumentKeyDown, true);
     const t = window.setTimeout(() => {
       const first = panelRef.current?.querySelector<HTMLElement>(FOCUSABLE);
       (first ?? panelRef.current)?.focus();
     }, 50);
     return () => {
       window.clearTimeout(t);
-      html.classList.remove('lenis-stopped');
-      (previous.current as HTMLElement | null)?.focus?.();
+      document.removeEventListener('keydown', onDocumentKeyDown, true);
+      releaseScrollLock();
+      (previous.current as HTMLElement | null)?.focus?.({ preventScroll: true });
     };
   }, [open]);
 

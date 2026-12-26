@@ -86,6 +86,11 @@ export function Footer() {
       <div className="footer__bar">
         <div className="container footer__bar-inner">
           <p>© {year} {CONTACT.companyName}. All rights reserved.</p>
+          <p className="footer__credit">
+            Designed by Growthora Advisory Private Limited |
+            {' '}<a href="https://www.growthoraadvisory.com" target="_blank" rel="noopener noreferrer">www.growthoraadvisory.com</a> |
+            {' '}<a href="https://www.growthora.co.in" target="_blank" rel="noopener noreferrer">www.growthora.co.in</a>
+          </p>
           <ul>
             {FOOTER_LINKS.map((l) => (
               <li key={l.to}>
