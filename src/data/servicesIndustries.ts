@@ -9,9 +9,12 @@ export interface Division {
 export interface IndustryItem {
   title: string;
   icon: 'aerospace' | 'defence' | 'space' | 'aviation' | 'industrial' | 'research';
+<<<<<<< HEAD
   image: string;
   alternateImage?: string;
   highlight: string;
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
   text: string;
 }
 
@@ -105,44 +108,62 @@ export const industries = {
     {
       title: 'Aerospace',
       icon: 'aerospace',
+<<<<<<< HEAD
       image: '/images/gallery/aero-best%20part%20manufacturing%20(8).jpeg',
       highlight: 'Aircraft structures, precision brackets, fittings, housings, assemblies, jigs and fixtures made to demanding drawings and tolerances.',
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       text: 'Supporting aircraft and aerostructure applications through the manufacture of precision-machined components, structural parts, brackets, fittings, housings, mechanical assemblies, tooling and production fixtures. Our focus is on meeting defined drawing, material, tolerance and inspection requirements for demanding aerospace supply chains.',
     },
     {
       title: 'Defence',
       icon: 'defence',
+<<<<<<< HEAD
       image: '/images/gallery/aero-best%20part%20manufacturing%20(6).jpeg',
       highlight: 'Complex platform components, equipment housings, mechanical assemblies, specialist tooling and ground-support parts with controlled quality.',
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       text: 'Providing manufacturing support for Defence platforms and equipment through complex machined components, mechanical parts, equipment housings, assemblies, specialized tooling and ground-support applications. We recognize the importance of dependable performance, controlled processes and consistent product quality in Defence-related manufacturing.',
     },
     {
       title: 'Space and Satellite',
       icon: 'space',
+<<<<<<< HEAD
       image: '/images/gallery/aero-best%20part%20manufacturing%20(7).jpeg',
       highlight: 'Structural parts, payload housings, interfaces and fixtures for space programmes where precision and traceability matter.',
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       text: 'Supporting space and satellite engineering with precision mechanical components, structural elements, payload-related housings, brackets, interfaces, fixtures and other application-specific parts. We aim to contribute manufacturing capability to programmes where accuracy, traceability and careful process execution are critical.',
     },
     {
       title: 'Aviation and Aircraft Systems',
       icon: 'aviation',
+<<<<<<< HEAD
       image: '/images/gallery/aero-best%20part%20manufacturing%20(4).jpeg',
       highlight: 'Precision aircraft-system parts, assemblies, maintenance tooling and support equipment built to customer specifications.',
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       text: 'Manufacturing components and support equipment for aircraft systems, maintenance and aviation operations. This may include precision parts, mechanical assemblies, service and maintenance tooling, fixtures and specialized equipment developed to customer specifications.',
     },
     {
       title: 'Industrial Engineering and Capital Equipment',
       icon: 'industrial',
+<<<<<<< HEAD
       image: '/images/gallery/aero-best%20part%20manufacturing%20(2).jpeg',
       alternateImage: '/images/gallery/aero-best%20part%20manufacturing%20(3).jpeg',
       highlight: 'Custom machine parts, housings, shafts, plates, jigs and sub-assemblies for engineered equipment and repeat production.',
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       text: 'Serving industrial OEMs and equipment manufacturers with custom-machined components, machine parts, precision housings, shafts, plates, tooling, jigs, fixtures and mechanical sub-assemblies. We support both repeat production and application-specific requirements where fit, function and manufacturing consistency matter.',
     },
     {
       title: 'Research, Development and Advanced Engineering',
       icon: 'research',
+<<<<<<< HEAD
       image: '/images/gallery/aero-best%20part%20manufacturing%20(5).jpeg',
       highlight: 'Prototype components, proof-of-concept hardware and one-off fixtures developed from customer drawings and specifications.',
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
       text: 'Manufacturing prototype components, proof-of-concept hardware and specialized fixtures to customer-provided drawings and specifications.',
     },
   ] satisfies IndustryItem[],

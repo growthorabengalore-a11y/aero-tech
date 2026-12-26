@@ -3,7 +3,10 @@ import type { ReactNode, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuX } from 'react-icons/lu';
+<<<<<<< HEAD
 import { useLenis } from '@/hooks/useLenis';
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 
 interface Props {
   open: boolean;
@@ -22,13 +25,17 @@ const FOCUSABLE =
 export function Modal({ open, onClose, title, children, variant = 'center', hideTitle = false }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const previous = useRef<Element | null>(null);
+<<<<<<< HEAD
   const onCloseRef = useRef(onClose);
   const { lockScroll, unlockScroll } = useLenis();
   onCloseRef.current = onClose;
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 
   useEffect(() => {
     if (!open) return undefined;
     previous.current = document.activeElement;
+<<<<<<< HEAD
     lockScroll();
     const onDocumentKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
@@ -53,6 +60,27 @@ export function Modal({ open, onClose, title, children, variant = 'center', hide
   }, [open, lockScroll, unlockScroll]);
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>): void => {
+=======
+    const html = document.documentElement;
+    html.classList.add('lenis-stopped');
+    const t = window.setTimeout(() => {
+      const first = panelRef.current?.querySelector<HTMLElement>(FOCUSABLE);
+      (first ?? panelRef.current)?.focus();
+    }, 50);
+    return () => {
+      window.clearTimeout(t);
+      html.classList.remove('lenis-stopped');
+      (previous.current as HTMLElement | null)?.focus?.();
+    };
+  }, [open]);
+
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>): void => {
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      onClose();
+      return;
+    }
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
     if (e.key !== 'Tab') return;
     const nodes = panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
     if (!nodes || nodes.length === 0) return;

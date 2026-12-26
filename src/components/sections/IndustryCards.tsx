@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { useState } from 'react';
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 import {
   LuFactory,
   LuFlaskConical,
@@ -11,9 +14,12 @@ import type { IndustryItem } from '@/data/servicesIndustries';
 import { Reveal } from '@/components/ui/Reveal';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { TiltCard } from '@/components/ui/TiltCard';
+<<<<<<< HEAD
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { LuArrowRight } from 'react-icons/lu';
+=======
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
 
 const icons = {
   aerospace: LuPlane,
@@ -31,6 +37,7 @@ interface Props {
 }
 
 export function IndustryCards({ items, intro, compact = false }: Props) {
+<<<<<<< HEAD
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryItem | null>(null);
 
   if (compact) {
@@ -68,6 +75,35 @@ export function IndustryCards({ items, intro, compact = false }: Props) {
         </Section>
         <IndustryDetailsModal industry={selectedIndustry} onClose={() => setSelectedIndustry(null)} />
       </>
+=======
+  if (compact) {
+    return (
+      <Section tone="tint" labelledBy="home-industries-title" className="si-industries-si si-industries-si--compact">
+        <SectionHeading
+          id="home-industries-title"
+          eyebrow="Industries We Serve"
+          icon={LuFactory}
+          title="Industries We Serve"
+          align="center"
+        />
+        <div className="si-industry-grid si-industry-grid--compact">
+          {items.map((item) => {
+            const Icon = icons[item.icon];
+            return (
+              <Reveal key={item.title} className="si-industry-chip-wrap">
+                <a className="si-industry-chip" href="/gallery#industries-served">
+                  <span className="si-industry-chip__icon" aria-hidden="true"><Icon /></span>
+                  <span>{item.title}</span>
+                </a>
+              </Reveal>
+            );
+          })}
+        </div>
+        <div className="si-industries-cta">
+          <a className="btn btn--primary" href="/gallery#industries-served">View all industries</a>
+        </div>
+      </Section>
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
     );
   }
 
@@ -90,6 +126,7 @@ export function IndustryCards({ items, intro, compact = false }: Props) {
           const Icon = icons[item.icon];
           return (
             <Reveal as="div" key={item.title} className="si-industry-cell" delay={(index % 3) * 0.08}>
+<<<<<<< HEAD
               <TiltCard
                 className="si-industry-card"
                 tabIndex={0}
@@ -106,11 +143,18 @@ export function IndustryCards({ items, intro, compact = false }: Props) {
                   <p className="si-industry-card__highlight">{item.highlight}</p>
                   <p className="si-industry-card__details">{item.text}</p>
                 </div>
+=======
+              <TiltCard className="si-industry-card">
+                <span className="si-industry-icon" aria-hidden="true"><Icon /></span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
               </TiltCard>
             </Reveal>
           );
         })}
       </div>
+<<<<<<< HEAD
       <IndustryDetailsModal industry={selectedIndustry} onClose={() => setSelectedIndustry(null)} />
     </Section>
   );
@@ -144,3 +188,8 @@ function IndustryDetailsModal({ industry, onClose }: IndustryDetailsModalProps) 
     </Modal>
   );
 }
+=======
+    </Section>
+  );
+}
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e

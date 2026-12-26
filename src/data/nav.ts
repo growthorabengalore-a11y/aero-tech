@@ -6,6 +6,7 @@ export const NAV: NavItem[] = [
     label: 'About',
     to: '/about',
     children: [
+<<<<<<< HEAD
       {
         label: 'Company Overview',
         to: '/about#overview',
@@ -61,12 +62,20 @@ export const NAV: NavItem[] = [
           'Continual improvement and employee involvement are central to the quality policy.',
         ],
       },
+=======
+      { label: 'Company Overview', to: '/about#overview' },
+      { label: 'Mission and Vision', to: '/about#mission-vision' },
+      { label: 'Core Values', to: '/about#values' },
+      { label: 'Leadership Team', to: '/about#leadership' },
+      { label: 'Quality', to: '/quality' },
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
     ],
   },
   {
     label: 'Services',
     to: '/capabilities',
     children: [
+<<<<<<< HEAD
       {
         label: 'Precision Machining',
         to: '/capabilities#precision-machining',
@@ -107,12 +116,19 @@ export const NAV: NavItem[] = [
           'Inspection reports, quality documentation and traceability.',
         ],
       },
+=======
+      { label: 'Precision Machining', to: '/capabilities#precision-machining' },
+      { label: 'Tooling', to: '/capabilities#tooling' },
+      { label: 'Jigs and Fixtures', to: '/capabilities#jigs-fixtures' },
+      { label: 'Quality and Metrology', to: '/capabilities#quality-metrology' },
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
     ],
   },
   {
     label: 'Infrastructure',
     to: '/infrastructure',
     children: [
+<<<<<<< HEAD
       {
         label: 'Facility',
         to: '/infrastructure#facility',
@@ -153,12 +169,19 @@ export const NAV: NavItem[] = [
           'Mitutoyo Surftest SJ-210 and calibrated height gauges, verniers, micrometers and gauge-room standards.',
         ],
       },
+=======
+      { label: 'Facility', to: '/infrastructure#facility' },
+      { label: 'Machinery List', to: '/infrastructure#machinery' },
+      { label: '360° Machine Gallery', to: '/infrastructure#machines-360' },
+      { label: 'Quality and Inspection Equipment', to: '/infrastructure#inspection' },
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
     ],
   },
   {
     label: 'Industries',
     to: '/gallery',
     children: [
+<<<<<<< HEAD
       {
         label: 'Aero Space',
         to: '/gallery#industries-served',
@@ -189,6 +212,13 @@ export const NAV: NavItem[] = [
           'Careful process execution, accuracy and traceability.',
         ],
       },
+=======
+      // ADDED: client content
+      // { label: 'Industries Served', to: '/gallery#industries-served' },
+      { label: 'Aero Space', to: '/gallery?cat=Components#gallery' },
+      { label: 'Defense', to: '/gallery?cat=Tooling#gallery' },
+      { label: 'Space', to: '/gallery#customers' },
+>>>>>>> 4626899f3c4e332ce401523b903b7d2aced89a8e
     ],
   },
   { label: 'Contact', to: '/contact' },
